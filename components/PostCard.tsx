@@ -148,6 +148,69 @@ export default function PostCard({ post, onUpdate }: PostCardProps) {
     setShowComments(!showComments);
   };
 
+  const handleDeletePost = async () => {
+    Alert.alert(
+      "Confirm Delete",
+      "Are you sure you want to delete this post?",
+      [
+        {
+          text: "Cancel",
+          style: "cancel",
+        },
+        {
+          text: "Delete",
+          style: "destructive",
+          onPress: async () => {
+            try {
+              const { error } = await supabase
+                .from("posts")
+                .delete()
+                .eq("id", post.id);
+              if (error) throw error;
+              Alert.alert("Success", "Post deleted successfully");
+              onUpdate?.();
+            } catch (error: any) {
+              Alert.alert("Error", error.message || "Failed to delete post");
+            }
+          },
+        },
+      ]
+    );
+  };
+
+  const handleDeleteComment = async (commentId: string) => {
+    Alert.alert(
+      "Confirm Delete",
+      "Are you sure you want to delete this comment?",
+      [
+        {
+          text: "Cancel",
+          style: "cancel",
+        },
+        {
+          text: "Delete",
+          style: "destructive",
+          onPress: async () => {
+            try {
+              const { error } = await supabase
+                .from("comments")
+                .delete()
+                .eq("id", commentId);
+              if (error) throw error;
+              Alert.alert("Success", "Comment deleted successfully");
+              setComments((prev) =>
+                prev.filter((comment) => comment.id !== commentId)
+              );
+              setCommentsCount((prev) => prev - 1);
+            } catch (error: any) {
+              Alert.alert("Error", error.message || "Failed to delete comment");
+            }
+          },
+        },
+      ]
+    );
+  };
+
   const formatDate = (dateString: string) => {
     return moment(dateString).fromNow();
   };
@@ -219,6 +282,15 @@ export default function PostCard({ post, onUpdate }: PostCardProps) {
         <Pressable style={styles.actionButton}>
           <Ionicons name="share-outline" size={22} color={colors.text} />
         </Pressable>
+
+        {user?.id === post.user_id && (
+          <Pressable
+            style={{ ...styles.actionButton, marginLeft: "auto" }}
+            onPress={handleDeletePost}
+          >
+            <Ionicons name="trash" size={22} color={"red"} />
+          </Pressable>
+        )}
       </View>
 
       {/* Comments Section */}
@@ -276,6 +348,7 @@ export default function PostCard({ post, onUpdate }: PostCardProps) {
                       {comment.profiles?.username?.[0]?.toUpperCase() || "U"}
                     </Text>
                   </View>
+
                   <View style={styles.commentContent}>
                     <Text
                       style={[styles.commentUsername, { color: colors.text }]}
@@ -294,6 +367,15 @@ export default function PostCard({ post, onUpdate }: PostCardProps) {
                       {formatDate(comment.created_at)}
                     </Text>
                   </View>
+
+                  {user?.id === comment.user_id && (
+                    <Pressable
+                      onPress={() => handleDeleteComment(comment.id)}
+                      style={{ marginLeft: "auto" }}
+                    >
+                      <Ionicons name="trash" size={18} color={"red"} />
+                    </Pressable>
+                  )}
                 </View>
               ))}
             </View>
