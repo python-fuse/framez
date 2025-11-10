@@ -3,9 +3,8 @@ import { createClient, processLock } from "@supabase/supabase-js";
 import { AppState, Platform } from "react-native";
 import "react-native-url-polyfill/auto";
 
-const supabaseUrl = "https://eowmrmxgdogehnhgvfua.supabase.co";
-const supabaseAnonKey =
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVvd21ybXhnZG9nZWhuaGd2ZnVhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjI1NDY1MTUsImV4cCI6MjA3ODEyMjUxNX0.kepGZkXL1IgFDZ7TKNOVgkEDP-ugbhxjkIMbUynm8JM";
+const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL!;
+const supabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY!;
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
   auth: {

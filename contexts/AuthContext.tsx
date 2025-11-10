@@ -59,24 +59,13 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       password,
       options: {
         data: {
-          userName: userName,
+          username: userName,
+          avatar: null,
         },
       },
     });
 
     if (error) throw error;
-
-    if (data.user) {
-      const { error: profileError } = await supabase.from("profiles").upsert({
-        id: data.user.id,
-        userName: userName || data.user.email?.split("@")[0],
-        email: email,
-        avatar_url: null,
-      });
-
-      if (profileError)
-        console.error("Error creating user profile:", profileError);
-    }
   };
 
   const logout = async () => {

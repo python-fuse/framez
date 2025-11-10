@@ -16,6 +16,7 @@ export interface Post {
 export interface Profile {
   id: string;
   created_at: string;
-  avatar?: string;
+  avatar: string | null;
   username?: string;
+  email?: string;
 }
