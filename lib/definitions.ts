@@ -11,6 +11,13 @@ export interface Post {
   user_id: string;
   image_url?: string;
   created_at: string;
+  profiles?: Profile;
+  likes?: Like[];
+  comments?: Comment[];
+  _count?: {
+    likes: number;
+    comments: number;
+  };
 }
 
 export interface Profile {
@@ -19,4 +26,20 @@ export interface Profile {
   avatar: string | null;
   username?: string;
   email?: string;
+}
+
+export interface Like {
+  id: string;
+  post_id: string;
+  user_id: string;
+  created_at: string;
+}
+
+export interface Comment {
+  id: string;
+  post_id: string;
+  user_id: string;
+  content: string;
+  created_at: string;
+  profiles?: Profile;
 }

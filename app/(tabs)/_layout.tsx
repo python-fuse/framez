@@ -19,6 +19,7 @@ export default function RootLayout() {
       <Tabs.Screen
         name="index"
         options={{
+          headerShown: false,
           title: "Framez",
           tabBarIcon: ({ color, focused, size }) => (
             <Ionicons name={focused ? "home" : "home-outline"} />
@@ -28,6 +29,7 @@ export default function RootLayout() {
       <Tabs.Screen
         name="profile"
         options={{
+          headerShown: false,
           title: "Profile",
           tabBarIconStyle: { fontSize: 32 },
           tabBarIcon: ({ focused, color, size }) => (
