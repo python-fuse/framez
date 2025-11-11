@@ -2,23 +2,23 @@ import { useAuth } from "@/contexts/AuthContext";
 import { Redirect } from "expo-router";
 import React from "react";
 
-import { Text, View } from "react-native";
-
 export default function ProtectedRoute({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, loading } = useAuth();
 
-  //   redirect to login page
-  if (!isAuthenticated) {
-    // navigation logic to redirect to login page
-    <Redirect href="/login" />;
+  // Show loading state while checking authentication
+  if (loading) {
+    return null;
   }
-  return (
-    <View>
-      <Text>ProtectedRoute</Text>
-    </View>
-  );
+
+  // Redirect to login page if not authenticated
+  if (!isAuthenticated) {
+    return <Redirect href="/(auth)/login" />;
+  }
+
+  // Render children if authenticated
+  return <>{children}</>;
 }
