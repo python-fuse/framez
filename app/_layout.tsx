@@ -11,17 +11,21 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 
-// Custom color palette from Coolors
+// Custom color palette - Modern gradient blue/purple theme
 const Colors = {
-  federalBlue: "#03045e",
-  marianBlue: "#023e8a",
-  honoluluBlue: "#0077b6",
-  blueGreen: "#0096c7",
-  pacificCyan: "#00b4d8",
-  vividSkyBlue: "#48cae4",
-  nonPhotoBlue: "#90e0ef",
-  nonPhotoBlue2: "#ade8f4",
-  lightCyan: "#caf0f8",
+  // Primary colors
+  primary: "#6366f1", // Indigo
+  primaryLight: "#818cf8",
+  primaryDark: "#4f46e5",
+
+  // Accent colors
+  accent: "#8b5cf6", // Purple
+  accentLight: "#a78bfa",
+
+  // Neutral colors
+  success: "#10b981",
+  error: "#ef4444",
+  warning: "#f59e0b",
 };
 
 // Custom Light Theme
@@ -29,12 +33,12 @@ const CustomLightTheme = {
   ...DefaultTheme,
   colors: {
     ...DefaultTheme.colors,
-    primary: Colors.pacificCyan,
-    background: "#FFFFFF",
-    card: Colors.lightCyan,
-    text: Colors.federalBlue,
-    border: Colors.vividSkyBlue,
-    notification: Colors.honoluluBlue,
+    primary: Colors.primary,
+    background: "#f8fafc",
+    card: "#ffffff",
+    text: "#0f172a",
+    border: "#e2e8f0",
+    notification: Colors.accent,
   },
 };
 
@@ -43,12 +47,12 @@ const CustomDarkTheme = {
   ...DarkTheme,
   colors: {
     ...DarkTheme.colors,
-    primary: Colors.vividSkyBlue,
-    background: "#000000",
-    card: Colors.marianBlue,
-    text: Colors.lightCyan,
-    border: Colors.honoluluBlue,
-    notification: Colors.pacificCyan,
+    primary: Colors.primaryLight,
+    background: "#0f172a",
+    card: "#1e293b",
+    text: "#f1f5f9",
+    border: "#334155",
+    notification: Colors.accentLight,
   },
 };
 

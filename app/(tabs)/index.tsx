@@ -81,15 +81,24 @@ export default function Index() {
 
   const renderEmpty = () => (
     <View style={styles.emptyContainer}>
-      <Ionicons
-        name="images-outline"
-        size={64}
-        color={colors.text}
-        opacity={0.3}
-      />
-      <Text style={[styles.emptyText, { color: colors.text, opacity: 0.6 }]}>
-        No posts yet. Be the first to share!
+      <View
+        style={[styles.emptyIcon, { backgroundColor: `${colors.primary}15` }]}
+      >
+        <Ionicons name="images-outline" size={48} color={colors.primary} />
+      </View>
+      <Text style={[styles.emptyTitle, { color: colors.text }]}>
+        No posts yet
       </Text>
+      <Text style={[styles.emptyText, { color: colors.text }]}>
+        Be the first to share something amazing!
+      </Text>
+      <Pressable
+        style={[styles.emptyButton, { backgroundColor: colors.primary }]}
+        onPress={handleOpenBottomSheet}
+      >
+        <Ionicons name="add" size={20} color="#FFFFFF" />
+        <Text style={styles.emptyButtonText}>Create Post</Text>
+      </Pressable>
     </View>
   );
 
@@ -100,6 +109,9 @@ export default function Index() {
       >
         <View style={styles.loadingContainer}>
           <ActivityIndicator size="large" color={colors.primary} />
+          <Text style={[styles.loadingText, { color: colors.text }]}>
+            Loading feed...
+          </Text>
         </View>
       </SafeAreaView>
     );
@@ -111,10 +123,22 @@ export default function Index() {
         style={[styles.container, { backgroundColor: colors.background }]}
       >
         {/* Header */}
-        <View style={[styles.header, { borderBottomColor: colors.border }]}>
-          <Text style={[styles.headerTitle, { color: colors.text }]}>
-            Framez
-          </Text>
+        <View
+          style={[
+            styles.header,
+            { backgroundColor: colors.card, borderBottomColor: colors.border },
+          ]}
+        >
+          <View style={styles.headerContent}>
+            <View style={styles.logoContainer}>
+              <View style={[styles.logo, { backgroundColor: colors.primary }]}>
+                <Ionicons name="aperture" size={24} color="#FFFFFF" />
+              </View>
+              <Text style={[styles.headerTitle, { color: colors.text }]}>
+                Framez
+              </Text>
+            </View>
+          </View>
         </View>
 
         {/* Feed */}
@@ -140,7 +164,7 @@ export default function Index() {
           style={[styles.fab, { backgroundColor: colors.primary }]}
           onPress={handleOpenBottomSheet}
         >
-          <Ionicons name="add" size={28} color="#FFFFFF" />
+          <Ionicons name="add" size={32} color="#FFFFFF" />
         </Pressable>
 
         {/* Bottom Sheet for Creating Posts */}
@@ -149,8 +173,8 @@ export default function Index() {
           index={-1}
           snapPoints={["75%"]}
           enablePanDownToClose
-          backgroundStyle={{ backgroundColor: colors.background }}
-          handleIndicatorStyle={{ backgroundColor: colors.text }}
+          backgroundStyle={{ backgroundColor: colors.card }}
+          handleIndicatorStyle={{ backgroundColor: colors.border }}
         >
           <BottomSheetView style={styles.bottomSheetContent}>
             <PostForm
@@ -172,15 +196,43 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
+    gap: 12,
+  },
+  loadingText: {
+    fontSize: 16,
+    opacity: 0.7,
   },
   header: {
     paddingHorizontal: 20,
     paddingVertical: 16,
     borderBottomWidth: 1,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.05,
+    shadowRadius: 3,
+    elevation: 2,
+  },
+  headerContent: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+  logoContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+  },
+  logo: {
+    width: 40,
+    height: 40,
+    borderRadius: 12,
+    justifyContent: "center",
+    alignItems: "center",
   },
   headerTitle: {
-    fontSize: 28,
+    fontSize: 24,
     fontWeight: "bold",
+    letterSpacing: 0.5,
   },
   feedContent: {
     padding: 16,
@@ -191,26 +243,55 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    paddingVertical: 60,
+    paddingVertical: 80,
+    gap: 16,
+  },
+  emptyIcon: {
+    width: 96,
+    height: 96,
+    borderRadius: 48,
+    justifyContent: "center",
+    alignItems: "center",
+    marginBottom: 8,
+  },
+  emptyTitle: {
+    fontSize: 24,
+    fontWeight: "bold",
   },
   emptyText: {
     fontSize: 16,
-    marginTop: 16,
     textAlign: "center",
+    opacity: 0.6,
+    maxWidth: 280,
+    lineHeight: 24,
+  },
+  emptyButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    paddingHorizontal: 24,
+    paddingVertical: 14,
+    borderRadius: 12,
+    marginTop: 8,
+  },
+  emptyButtonText: {
+    color: "#FFFFFF",
+    fontSize: 16,
+    fontWeight: "600",
   },
   fab: {
     position: "absolute",
     right: 20,
     bottom: 20,
-    width: 60,
-    height: 60,
-    borderRadius: 30,
+    width: 64,
+    height: 64,
+    borderRadius: 32,
     justifyContent: "center",
     alignItems: "center",
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
-    shadowRadius: 8,
+    shadowRadius: 12,
     elevation: 8,
   },
   bottomSheetContent: {
