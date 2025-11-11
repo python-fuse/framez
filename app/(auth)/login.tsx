@@ -56,6 +56,9 @@ export default function Login() {
         >
           {/* Header */}
           <View style={styles.header}>
+            <View style={[styles.logo, { backgroundColor: colors.primary }]}>
+              <Ionicons name="aperture" size={32} color="#FFFFFF" />
+            </View>
             <Text style={[styles.title, { color: colors.text }]}>
               Welcome Back
             </Text>
@@ -189,6 +192,15 @@ const styles = StyleSheet.create({
   },
   header: {
     marginBottom: 40,
+    alignItems: "center",
+  },
+  logo: {
+    width: 64,
+    height: 64,
+    borderRadius: 16,
+    justifyContent: "center",
+    alignItems: "center",
+    marginBottom: 24,
   },
   title: {
     fontSize: 32,
