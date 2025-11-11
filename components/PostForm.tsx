@@ -154,7 +154,6 @@ export default function PostForm({ onSuccess, onClose }: PostFormProps) {
         value={content}
         onChangeText={setContent}
         multiline
-        autoFocus
         maxLength={500}
       />
 
