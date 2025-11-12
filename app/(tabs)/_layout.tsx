@@ -3,10 +3,12 @@ import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "@react-navigation/native";
 import { Redirect, Tabs } from "expo-router";
 import { ActivityIndicator, Platform } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function RootLayout() {
   const { isAuthenticated, loading } = useAuth();
   const { colors } = useTheme();
+  const insets = useSafeAreaInsets();
 
   if (loading) {
     return <ActivityIndicator />; // or a loading spinner
@@ -26,9 +28,10 @@ export default function RootLayout() {
           backgroundColor: colors.card,
           borderTopColor: colors.border,
           borderTopWidth: 1,
-          height: Platform.OS === "ios" ? 88 : 70,
+          height: (Platform.OS === "ios" ? 88 : 70) + insets.bottom,
           paddingTop: 8,
-          paddingBottom: Platform.OS === "ios" ? 28 : 12,
+          paddingBottom:
+            Platform.OS === "ios" ? 28 + insets.bottom : 12 + insets.bottom,
           elevation: 0,
           shadowColor: "#000",
           shadowOffset: { width: 0, height: -2 },
